@@ -64,6 +64,7 @@ video{width:100%;height:100%;object-fit:contain;cursor:pointer}
 #scrub::-moz-range-progress{background:var(--amber)}
 #scrub::-moz-range-thumb{background:var(--amber);border:none}
 #notice{padding:15px;color:#aa411d}
+#buffer{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#103744dc;color:white;padding:8px 17px;border-radius:24px;pointer-events:none;font-size:14px}
 #chapters{margin:22px 0 36px;display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.22vw,23px)}
 #chapters button{text-align:left;position:relative;min-width:0;color:var(--muted)}
 #chapters .scene{display:block;position:relative;border-radius:6px;overflow:hidden;aspect-ratio:2.02}

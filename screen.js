@@ -9,6 +9,19 @@ const cover=()=>cinema.classList.contains("cover");
 const thumb=i=>"thumb/"+pad(i+1)+".jpg";
 const asset=()=> "output/NANCHANG_SUN_"+quality+".mp4";
 let chosen=0,cue=-1,timer,quality="HD",pending=null,wasPlaying=false;
+let buffering;
+function hideBuffer(){
+  clearTimeout(buffering);
+  $("buffer").hidden=true;
+}
+function waitForVideo(){
+  hideBuffer();
+  buffering=setTimeout(()=>{
+    if(!cover()&&!film.error&&(film.readyState<3||film.seeking))$("buffer").hidden=false;
+  },350);
+}
+for(const name of ["waiting","seeking"])film.addEventListener(name,waitForVideo);
+for(const name of ["playing","canplay","seeked","error","ended","pause"])film.addEventListener(name,hideBuffer);
 film.controls=false;
 film.tabIndex=-1;
 function flag(button,yes){
@@ -62,7 +75,11 @@ function toggle(){
 function seek(s,resume){
   showMovie();
   if(pending){pending.time=s;pending.play=resume;draw();return}
-  if(!film.readyState){pending={time:s,play:resume};draw();return}
+  if(!film.readyState){
+    pending={time:s,play:resume};
+    if(resume)film.play().catch(()=>{});
+    waitForVideo();draw();return;
+  }
   film.currentTime=s;
   draw();
   if(resume)play();
@@ -103,7 +120,7 @@ film.addEventListener("error",()=>{
     notice("当前设备无法播放 4K，已切回高清。");
   }else{
     pending=null;
-    notice("无法载入影片，请确认 output 文件夹与网页在同一目录，或直接打开 MP4。");
+    notice(location.protocol==="file:"?"无法载入影片，请确认 output 文件夹与网页在同一目录，或直接打开 MP4。":"影片加载失败，请检查网络后点右上角的 1080p 重试。");
   }
 });
 film.onplaying=()=>{notice();icon("toggle","pause","暂停");wake()};

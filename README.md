@@ -1,10 +1,12 @@
 # 南昌 · 晴日漫游
 
+**[▶ 在线放映 · Watch now](https://mangooding.github.io/NANCHANG_SUN/)**　打开页面，点击「播放影片」即可观看。默认 1080p，可切换 4K。
+
 一架黄色纸飞机从赣江上起飞。沿着它拐进老街，吃一碗拌粉，骑过香樟树下的光斑，再坐摩天轮看一次来时的路。
 
 [下载 1080p](https://github.com/mangooding/NANCHANG_SUN/releases/download/v1.0.0/NANCHANG_SUN_HD.mp4)　·　[下载 4K](https://github.com/mangooding/NANCHANG_SUN/releases/download/v1.0.0/NANCHANG_SUN_4K.mp4)　·　[24 张无字静帧](https://github.com/mangooding/NANCHANG_SUN/releases/download/v1.0.0/NANCHANG_SUN_UHD.zip)　·　[原声《江风捎来一封信》](audio/score.wav)
 
-![江面上的滕王阁](art/teng.png)
+[![江面上的滕王阁](art/teng.png)](https://mangooding.github.io/NANCHANG_SUN/)
 
 **Nanchang in the Sun** is a 72-second film in 24 shots, made with Python, OpenGL and an original instrumental score. [Download the films and stills](https://github.com/mangooding/NANCHANG_SUN/releases/latest). Place the MP4 files in `output/`, extract the optional stills archive at the project root and open `index.html` locally.
 
@@ -14,6 +16,8 @@
 2. 如需章节导航和逐镜图录，下载并解压[源工程](https://github.com/mangooding/NANCHANG_SUN/archive/refs/tags/v1.0.0.zip)，把成片保留原文件名放进 [output](output/)。播放器默认选 1080p，只下载 4K 时请先点右上角的「4K」。
 3. 要在图录中查看无字静帧，将静帧包解压到工程根目录，确认能找到 `UHD/01.png`。也可以用下面的命令自行生成。
 4. 双击 [index.html](index.html)。空格播放或暂停，左右方向键切镜，F 全屏，M 静音。点击「逐镜图录」可从任一镜开始放映。
+
+网页版通过 [GitHub Actions](.github/workflows/pages.yml) 发布。构建时从 v1.0.0 下载并校验两版影片和静帧包，再为流畅播放生成带前置索引的 MP4。下载按钮仍指向原始发行文件。
 
 | 时间 | 章节 | 画面 |
 | --- | --- | --- |

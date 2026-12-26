@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fafaf4">
+<meta name="description" content="跟着黄色纸飞机漫游南昌。72 秒，从滕王阁、万寿宫到南昌之星和南矶湿地，六个章节，24 镜。">
+<link rel="preload" as="image" href="art/teng.png">
 <title>南昌 · 晴日漫游　Nanchang in the Sun</title>
 <link rel="icon" href="sun.svg" type="image/svg+xml">
 <link rel="stylesheet" href="screen.css">
@@ -31,6 +33,7 @@
 </header>
 <section id="cinema" aria-label="放映厅" class="cover">
   <video id="film" playsinline controls preload="metadata" poster="art/teng.png" src="output/NANCHANG_SUN_HD.mp4" aria-label="南昌·晴日漫游 正片"></video>
+  <span id="buffer" role="status" hidden>正在缓冲…</span>
   <div id="poster">
     <img class="calligraphy" alt="" src="type/24.png">
     <button id="start" aria-label="播放影片"><svg><use href="#i-play"/></svg>播放影片<time>01:12</time></button>
