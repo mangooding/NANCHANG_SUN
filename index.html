@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fafaf4">
+<title>南昌 · 晴日漫游　Nanchang in the Sun</title>
+<link rel="icon" href="sun.svg" type="image/svg+xml">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.3a1 1 0 0 1 1.55-.87l12.1 7.71a1 1 0 0 1 0 1.72l-12.1 7.71A1 1 0 0 1 6 19.7Z" stroke="none" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M7.7 5v14M16.3 5v14" stroke-width="4.2"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m5 5 11 7-11 7ZM19 5v14"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 4 6 9H2v6h4l5 5zM15 9c2 2 2 4 0 6m3-9c4 4 4 8 0 12"/></symbol>
+<symbol id="i-silent" viewBox="0 0 24 24"><path d="M11 4 6 9H2v6h4l5 5zM16 9l5 6m0-6-5 6"/></symbol>
+<symbol id="i-screen" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16l-7-7m7 7-7 7"/></symbol>
+</svg>
+<main>
+<header>
+  <div class="brand"><img src="sun.svg" width="45" height="45" alt=""><h1>南昌<span>·</span>晴日漫游</h1><small>NANCHANG IN THE SUN</small></div>
+  <div class="right">
+    <div class="options" role="group" aria-label="影片清晰度">
+      <button data-res="HD" aria-pressed="true">1080p</button><button data-res="4K" aria-pressed="false">4K</button>
+    </div>
+    <button class="catalog" id="catalog" aria-haspopup="dialog"><svg><use href="#i-grid"/></svg>逐镜图录</button>
+  </div>
+</header>
+<section id="cinema" aria-label="放映厅" class="cover">
+  <video id="film" playsinline controls preload="metadata" poster="art/teng.png" src="output/NANCHANG_SUN_HD.mp4" aria-label="南昌·晴日漫游 正片"></video>
+  <div id="poster">
+    <img class="calligraphy" alt="" src="type/24.png">
+    <button id="start" aria-label="播放影片"><svg><use href="#i-play"/></svg>播放影片<time>01:12</time></button>
+  </div>
+  <div class="bar">
+    <input id="scrub" aria-label="播放进度" type="range" min="0" max="72" step=".05" value="0">
+    <div class="buttons">
+      <button id="back" aria-label="上一镜" title="上一镜（←）"><svg class="flip"><use href="#i-next"/></svg></button>
+      <button id="toggle" aria-label="播放" title="播放或暂停（空格）"><svg><use href="#i-play"/></svg></button>
+      <button id="forward" aria-label="下一镜" title="下一镜（→）"><svg><use href="#i-next"/></svg></button>
+      <time id="elapsed">00:00 / 01:12</time>
+      <button id="now" aria-haspopup="dialog">01　赣江</button>
+      <button id="sound" aria-label="静音" title="声音（M）"><svg><use href="#i-sound"/></svg></button>
+      <button id="full" aria-label="全屏" title="全屏（F）"><svg><use href="#i-screen"/></svg></button>
+    </div>
+  </div>
+</section>
+<p id="notice" role="alert" hidden></p>
+<nav id="chapters" aria-label="分章放映"></nav>
+<section class="letter">
+  <div><h2>跟着江风，逛一趟南昌。</h2>
+    <p>在滕王阁凭栏看江，拐进万寿宫吃碗拌粉。午后沿着树荫骑车，坐上摩天轮，看看来时的路。</p>
+    <p class="credits">24 镜　/　原创配乐《江风捎来一封信》　/　AI 画面与程序动画</p>
+  </div>
+  <div class="downloads">
+    <a href="output/NANCHANG_SUN_HD.mp4" download>下载高清</a>
+    <a href="output/NANCHANG_SUN_4K.mp4" download>下载 4K</a>
+    <a href="audio/score.wav" target="_blank" rel="noopener">原声带</a>
+  </div>
+</section>
+<footer><span>南昌　·　江西</span><span>空格 播放或暂停　　← → 逐镜　　F 全屏　　M 静音</span><a href="README.md">制作说明 ↗</a></footer>
+</main>
+<dialog id="book" aria-labelledby="bookTitle">
+  <div class="head">
+    <h2 id="bookTitle">逐镜图录</h2><small id="folio"></small>
+    <button aria-label="关闭图录" id="close" autofocus><svg viewBox="0 0 24 24"><path d="M5 5 19 19 M19 5 5 19"/></svg></button>
+  </div>
+  <div class="spread">
+    <figure>
+      <a id="large" href="art/river.png" target="_blank" rel="noopener"><img id="plate" alt=""></a>
+      <figcaption>
+        <div class="head"><h2 id="capt"></h2><button aria-label="上一幅" id="prev"><svg class="flip"><use href="#i-arrow"/></svg></button><button aria-label="下一幅" id="next"><svg><use href="#i-arrow"/></svg></button></div>
+        <p id="desc"></p>
+        <div class="choices"><a id="raw" target="_blank" rel="noopener">原画 ↗</a><a id="clean" target="_blank" rel="noopener">无字 4K ↗</a><button id="jump"><svg><use href="#i-play"/></svg>从此镜播放</button></div>
+      </figcaption>
+    </figure>
+    <nav id="grid" aria-label="镜头目录"></nav>
+  </div>
+</dialog>
+<script src="guide.js"></script>
+<script src="screen.js"></script>
+</body>
+</html>
